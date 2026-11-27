@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b1a" />
+  <meta name="description" content="A 30th-birthday aurora road-trip planner across Sweden." />
+  <meta name="robots" content="noindex" />
+  <title>Amanda’s Aurora Quest</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b1a'/%3E%3Cpath d='M8 40c8-16 14 6 22-10s14 6 26-10' fill='none' stroke='%2354f0b0' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M8 52c8-16 14 6 22-10s14 6 26-10' fill='none' stroke='%232ad5ff' stroke-width='5' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="app" class="app" aria-live="polite">
+    <!-- 1. Gift -->
+    <section class="scene scene-gift" id="scene-gift" aria-label="A wrapped present"></section>
+
+    <!-- 2. Map -->
+    <section class="scene scene-map" id="scene-map" hidden>
+      <div class="map-viewport" id="map-viewport">
+        <div class="map-zoom" id="map-zoom"></div>
+      </div>
+      <header class="map-title" id="map-title"></header>
+      <p class="map-hint" id="map-hint"></p>
+    </section>
+
+    <!-- Paper animations (unfold at start, roll at the end) -->
+    <div class="paper-layer" id="paper-layer" hidden></div>
+
+    <!-- 3. Location detail -->
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></section>
+
+    <!-- 5. Calendar -->
+    <section class="panel panel-calendar" id="panel-calendar" role="dialog" aria-modal="true" hidden></section>
+
+    <!-- 6. Summary -->
+    <section class="panel panel-summary" id="panel-summary" role="dialog" aria-modal="true" hidden></section>
+
+    <!-- 7. Outro -->
+    <section class="scene scene-outro" id="scene-outro" hidden>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="outro-ground" aria-hidden="true"></div>
+      <div class="outro-car" id="outro-car" aria-hidden="true"></div>
+      <div class="outro-text" id="outro-text"></div>
+    </section>
+
+    <button class="reset-btn" id="reset-btn" type="button" aria-label="Start over" title="Start over"></button>
+
+    <div class="confirm" id="confirm" hidden>
+      <div class="confirm-card" role="alertdialog" aria-labelledby="confirm-title">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-text"></p>
+        <div class="confirm-actions">
+          <button class="btn btn-ghost" id="confirm-no" type="button"></button>
+          <button class="btn btn-danger" id="confirm-yes" type="button"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

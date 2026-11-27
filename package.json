@@ -1,0 +1,36 @@
+{
+  "name": "present-30",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "geo": "node scripts/build-geo.mjs",
+    "qr": "node scripts/build-qr.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GroovyLab/Present-30.git"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "d3-geo": "^3.1.2",
+    "qrcode": "^1.5.4",
+    "topojson-client": "^3.1.0",
+    "vite": "^6.4.6",
+    "world-atlas": "^2.0.2"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/nunito": "^5.3.0",
+    "gsap": "^3.15.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "A 30th-birthday northern-lights road-trip map of Sweden"
+}
