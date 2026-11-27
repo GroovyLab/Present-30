@@ -31,6 +31,11 @@ const points = {
   sarek: [17.7, 67.3], are: [13.1, 63.4], sundsvallSea: [19.5, 62.0], gotlandSea: [19.8, 58.2],
   bothnia: [21.5, 64.3], kattegat: [11.2, 57.0], baltic: [18.5, 56.4], norwaySea: [10.0, 65.8], finland: [26.5, 63.0], norway: [9.5, 61.0], denmark: [9.3, 56.0],
   lapland: [20.0, 66.9],
+  // five-hour-radius destinations and their roads
+  tonnebro: [16.98, 61.15], bollnas: [16.39, 61.35], jarvso: [16.17, 61.72],
+  enkoping: [17.08, 59.64], sala: [16.6, 59.92], avesta: [16.17, 60.15], hedemora: [15.98, 60.28], borlange: [15.43, 60.48],
+  leksand: [15.0, 60.73], rattvik: [15.12, 60.89], orsa: [14.61, 61.12], fryksas: [14.55, 61.19],
+  hornoberget: [17.93, 62.80], skuleberget: [18.3, 63.07], ljusdal: [16.09, 61.83],
 };
 const projected = Object.fromEntries(Object.entries(points).map(([k, v]) => [k, projection(v).map(n => +n.toFixed(1))]));
 

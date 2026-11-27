@@ -71,7 +71,7 @@ export function createCalendar(root, { onBack, onConfirm }) {
             <div class="kv"><b id="fc-cloud">– %</b>clear-sky odds</div>
             <div class="kv"><b id="fc-dark">${days[0]?.darkHours ?? 18} h</b>of darkness</div>
           </aside>
-          <p class="fc-note">${icon('aurora')} Outlook combines moon phase, hours of darkness, local January cloud statistics and the 27-day solar rotation. Real space-weather forecasts only reach ~3 days ahead, so treat this as a guide: new-moon nights are the darkest.</p>
+          <p class="fc-note">${icon('aurora')} At 61–63° N the aurora needs an active night (Kp 4 or more), so the outlook weighs solar activity heavily and adds moon phase, hours of darkness and local January cloud statistics. Real space-weather forecasts only reach ~3 days ahead: use this to pick a dark week, then check SMHI or NOAA before you go.</p>
         </div>
       </div>
       <div class="panel-foot">

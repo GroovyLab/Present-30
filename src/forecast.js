@@ -39,16 +39,17 @@ function noise(seed) {
 const CLIMATE = {
   // clearSky: probability-ish of a usable clear window on a given night in January
   // darkHours: approximate hours darker than nautical twilight mid-January
-  abisko: { clearSky: 0.78, darkHours: 20, lat: 68.35 },
-  jukkasjarvi: { clearSky: 0.66, darkHours: 19, lat: 67.85 },
-  harads: { clearSky: 0.6, darkHours: 17, lat: 66.07 },
+  // latFactor: how often the auroral oval reaches this latitude on an active night
+  hogakusten: { clearSky: 0.55, darkHours: 16, lat: 62.8, latFactor: 0.66 },
+  jarvso: { clearSky: 0.56, darkHours: 15, lat: 61.7, latFactor: 0.58 },
+  orsa: { clearSky: 0.58, darkHours: 15, lat: 61.2, latFactor: 0.55 },
 };
 
 export const LEVELS = [
   { key: 'low', label: 'Low', min: 0 },
-  { key: 'fair', label: 'Fair', min: 38 },
-  { key: 'good', label: 'Good', min: 54 },
-  { key: 'great', label: 'Excellent', min: 70 },
+  { key: 'fair', label: 'Fair', min: 20 },
+  { key: 'good', label: 'Good', min: 32 },
+  { key: 'great', label: 'Excellent', min: 45 },
 ];
 
 export function levelFor(chance) {
@@ -58,7 +59,7 @@ export function levelFor(chance) {
 }
 
 export function forecastFor(locationId, date) {
-  const c = CLIMATE[locationId] || CLIMATE.abisko;
+  const c = CLIMATE[locationId] || CLIMATE.hogakusten;
   const phase = moonPhase(date);
   const illum = moonIllumination(phase);
   const dayIndex = Math.floor(date.getTime() / 86400000);
@@ -70,8 +71,10 @@ export function forecastFor(locationId, date) {
 
   const moonScore = 1 - 0.45 * illum; // bright moon washes out faint aurora
   const cloud = Math.max(0.3, Math.min(1, c.clearSky + 0.14 * noise(dayIndex * 7.91 + locationId.length)));
-  const raw = (0.22 + 0.78 * activity) * moonScore * cloud * (0.8 + c.darkHours / 100);
-  const chance = Math.round(Math.max(12, Math.min(92, raw * 100)));
+  // South of the Arctic Circle the oval only dips this far down on active nights,
+  // so activity weighs much more than it would in Lapland.
+  const raw = (0.1 + 0.9 * activity) * moonScore * cloud * (0.8 + c.darkHours / 100) * (c.latFactor ?? 1) * 1.25;
+  const chance = Math.round(Math.max(5, Math.min(80, raw * 100)));
 
   return {
     chance,

@@ -18,7 +18,7 @@ export function createSheet(root, { onBack, onChoose }) {
       <div class="sheet-head">
         <p class="eyebrow">${loc.region}</p>
         <h2>${loc.name}</h2>
-        <p class="tagline">${loc.tagline} · ${loc.coords}</p>
+        <p class="tagline">${loc.tagline}</p>
       </div>
       <div class="sheet-body" id="sheet-body">
         <div class="stat-row">
@@ -37,6 +37,7 @@ export function createSheet(root, { onBack, onChoose }) {
         <div class="services">
           ${loc.services.map((s) => `<div class="service">${icon(s.icon)}<div><b>${s.title}</b><span>${s.text}</span></div></div>`).join('')}
         </div>
+        <p class="meta-line">${icon('pin')}<span>${loc.region} · ${loc.coords}</span></p>
         <p class="meta-line">${icon('calendar')}<span>${loc.season}</span></p>
         <p class="meta-line">${icon('moon')}<span>${loc.daylight}</span></p>
 

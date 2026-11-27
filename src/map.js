@@ -134,7 +134,7 @@ export function createMap(root, { onSelect } = {}) {
   const forestZones = [
     { y0: 240, y1: 560, inset: 60, density: 1.4 }, { y0: 560, y1: 840, inset: 40, density: 1.0 }, { y0: 840, y1: 1000, inset: 30, density: .55 },
   ];
-  const avoid = [P.stockholm, P.abisko, P.jukkasjarvi, P.harads, P.kiruna, P.lulea, P.umea, P.ostersund, P.sundsvall, P.gothenburg, P.malmo, P.gavle, P.lapland];
+  const avoid = [P.stockholm, P.hornoberget, P.jarvso, P.fryksas, P.kiruna, P.lulea, P.umea, P.ostersund, P.sundsvall, P.gothenburg, P.malmo, P.gavle, P.lapland, P.harnosand, P.mora, P.abisko, P.jukkasjarvi, P.harads];
   for (const z of forestZones) {
     for (let y = z.y0; y < z.y1; y += 26) {
       const [wx, ex] = westEdge(y);
@@ -152,7 +152,8 @@ export function createMap(root, { onSelect } = {}) {
   const towns = [
     ['Göteborg', P.gothenburg, 's-house', 22], ['Malmö', P.malmo, 's-church', 24], ['Umeå', P.umea, 's-house', 20], ['Luleå', P.lulea, 's-church', 24],
     ['Kiruna', P.kiruna, 's-church', 24], ['Östersund', P.ostersund, 's-house', 20], ['Sundsvall', P.sundsvall, 's-house', 20], ['Gävle', P.gavle, 's-house', 18],
-    ['Visby', P.visby, 's-castle', 20], ['Kalmar', P.kalmar, 's-castle', 20], ['Mora', P.mora, 's-house', 18], ['Gällivare', P.gallivare, 's-house', 18],
+    ['Visby', P.visby, 's-castle', 20], ['Kalmar', P.kalmar, 's-castle', 20], ['Gällivare', P.gallivare, 's-house', 18],
+    ['Abisko', P.abisko, 's-tent', 16], ['Jukkasjärvi', P.jukkasjarvi, 's-house', 16], ['Borlänge', P.borlange, 's-house', 16],
   ];
   for (const [name, [x, y], sym, s] of towns) {
     gDeco.append(use(sym, x, y + s * 0.5, s, s));
@@ -233,18 +234,19 @@ export function createMap(root, { onSelect } = {}) {
     const [x, y] = routeData[loc.id].end;
     const g = el('g', { class: 'marker marker-dest', transform: `translate(${x} ${y})`, 'data-loc': loc.id, tabindex: '0', role: 'button', 'aria-label': `Check in on ${loc.name}` });
     g.append(
-      el('circle', { r: 30, class: 'halo' }),
-      el('circle', { r: 27, class: 'disc' }),
-      el('circle', { r: 20, class: 'ring' }),
-      use(`s-${loc.icon}`, 0, 8, 58, 54),
-      el('circle', { r: 6, class: 'dot', cy: 10 }),
-      el('circle', { r: 2.4, fill: '#fff', cy: 10 }),
-      el('circle', { r: 46, class: 'hit' }),
+      el('circle', { r: 26, class: 'halo' }),
+      el('circle', { r: 23, class: 'disc' }),
+      el('circle', { r: 17, class: 'ring' }),
+      use(`s-${loc.icon}`, 0, 7, 48, 44),
+      el('circle', { r: 5.5, class: 'dot', cy: 9 }),
+      el('circle', { r: 2.2, fill: '#fff', cy: 9 }),
+      el('circle', { r: 40, class: 'hit' }),
     );
     const [lx, ly] = loc.labelOffset;
-    const lbl = el('text', { x: lx, y: ly + 30, class: 'lbl-dest' }, [txt(loc.name)]);
+    const lbl = el('text', { x: lx, y: ly + 26, class: 'lbl-dest' }, [txt(loc.name)]);
     g.append(lbl);
-    const pin = el('g', { class: 'checkin', transform: `translate(0 -58)` });
+    const [pxo, pyo] = loc.pinOffset || [0, -50];
+    const pin = el('g', { class: 'checkin', transform: `translate(${pxo} ${pyo})` });
     pin.append(el('rect', { x: -34, y: -11, width: 68, height: 22, rx: 11 }), el('text', { x: 0, y: 4 }, [txt('Check in')]));
     g.append(pin);
     g.addEventListener('click', () => onSelect?.(loc.id));

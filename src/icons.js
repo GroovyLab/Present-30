@@ -80,6 +80,40 @@ export const MAP_SYMBOLS = `
   <path d="M50 30 h8 v10 h-8z" fill="#fff" opacity=".95"/>
   <path d="M60 56 V108 M52 108 h16" stroke="currentColor" stroke-width="3" fill="none"/>
 </symbol>
+<symbol id="s-highcoast" viewBox="0 0 120 110" fill="currentColor">
+  <path d="M0 78 L26 30 L40 48 L52 36 L66 60 L70 78z"/>
+  <path d="M26 30 L20 42 L28 40 L34 46 L40 48z" fill="#fff" opacity=".9"/>
+  <path d="M30 108 h6 V60 h-6z M90 108 h6 V60 h-6z"/>
+  <path d="M28 60 h10 v-6 h-10z M88 60 h10 v-6 h-10z"/>
+  <path d="M0 86 h120 v5 H0z"/>
+  <path d="M33 60 Q63 96 93 60" stroke="currentColor" stroke-width="3" fill="none"/>
+  <path d="M33 60 Q63 96 93 60" stroke="#fff" stroke-width="1" fill="none" opacity=".5"/>
+  <path d="M40 66 v20 M48 73 v13 M56 77 v9 M63 78 v8 M70 77 v9 M78 73 v13 M86 66 v20" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M70 100 q6 -5 12 0 t12 0 t12 0 M4 102 q6 -5 12 0 t12 0" stroke="currentColor" stroke-width="2" fill="none" opacity=".7"/>
+  <path d="M96 12 q6 -6 12 0 q6 6 12 0" stroke="currentColor" stroke-width="2.5" fill="none" opacity=".7"/>
+</symbol>
+<symbol id="s-skihill" viewBox="0 0 120 110" fill="currentColor">
+  <path d="M0 108 L46 26 L62 46 L78 18 L120 108z"/>
+  <path d="M78 18 L70 34 L78 32 L86 42 L94 36z M46 26 L40 38 L48 36 L54 42z" fill="#fff" opacity=".9"/>
+  <path d="M96 100 L30 44" stroke="#fff" stroke-width="2.2" fill="none" opacity=".9"/>
+  <path d="M60 70 v-6 h-3 v-2 h8 v2 h-3 v6 M80 86 v-6 h-3 v-2 h8 v2 h-3 v6" stroke="#fff" stroke-width="1.4" fill="#fff"/>
+  <rect x="56" y="70" width="8" height="7" rx="1" fill="#fff"/><rect x="76" y="86" width="8" height="7" rx="1" fill="#fff"/>
+  <path d="M40 74 v22 M50 82 v14" stroke="#fff" stroke-width="2"/>
+  <path d="M40 74 h8 l-3 3 3 3 h-8z M50 82 h8 l-3 3 3 3 h-8z" fill="#f28c28"/>
+  <path d="M16 108 v-10 l3 -6 3 6 v10 M104 108 v-12 l3 -6 3 6 v12" fill="#fff" opacity=".9"/>
+  <path d="M60 8 q6 -6 12 0 q6 6 12 0" stroke="currentColor" stroke-width="2.5" fill="none" opacity=".7"/>
+</symbol>
+<symbol id="s-fabod" viewBox="0 0 120 110" fill="currentColor">
+  <path d="M10 108 V66 L38 44 L66 66 V108z"/>
+  <path d="M14 70 h48 M14 78 h48 M14 86 h48 M14 94 h48" stroke="#fff" stroke-width="1.4" opacity=".7"/>
+  <path d="M32 108 V86 a6 6 0 0 1 12 0 V108z" fill="#fff" opacity=".95"/>
+  <path d="M52 62 h6 v-14 h-6z"/>
+  <path d="M86 16 L74 40 L82 38 L70 62 L80 60 L66 84 H106 L92 60 L102 62 L90 38 L98 40z"/>
+  <path d="M86 84 V108 M80 108 h12" stroke="currentColor" stroke-width="3.5"/>
+  <path d="M96 108 q-2 -14 8 -18 q8 -3 10 4 q2 -6 6 -3 v17z M98 92 l2 -5 3 4z M112 92 l-2 -5 -3 4z" />
+  <circle cx="113" cy="98" r="1.2" fill="#fff"/>
+  <path d="M30 20 q6 -6 12 0 q6 6 12 0" stroke="currentColor" stroke-width="2.5" fill="none" opacity=".7"/>
+</symbol>
 <symbol id="s-compass" viewBox="0 0 100 100" fill="currentColor">
   <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
   <circle cx="50" cy="50" r="33" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 3"/>

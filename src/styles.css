@@ -238,7 +238,7 @@ button { font: inherit; color: inherit; }
 .sheet-foot { padding: 12px 62px calc(14px + var(--sab)) 16px; display: grid; grid-template-columns: auto 1fr; gap: 10px; border-top: 1px solid var(--line); background: #fff; }
 .sheet-foot .btn { white-space: nowrap; padding-inline: 16px; font-size: 15px; }
 .sheet-foot .btn-ghost { padding-inline: 14px; }
-@media (max-width: 400px) { .sheet-foot .btn-ghost span { display: none; } .sheet-foot .btn-ghost { width: 52px; padding: 0; } }
+@media (max-width: 400px) { .sheet-foot .btn-ghost span:not(.ico) { display: none; } .sheet-foot .btn-ghost { width: 52px; padding: 0; } }
 
 .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 14px; }
 .stat { background: linear-gradient(180deg, #f6f8fc, #eef2f9); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: center; }

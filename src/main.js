@@ -96,16 +96,29 @@ const summary = createSummary(sumEl, {
 const outro = createOutro(outroEl, { onReplay: () => lock(replayMap) });
 
 // ── Camera ────────────────────────────────────────────────────────────────────
-function zoomTo(id, { scale = 2.6, focusY = 0.12 } = {}) {
-  const [px, py] = map.pointOf(id);
+// Where the map content sits inside the viewport at identity transform (meet).
+function baseRect() {
   const r = mapViewport.getBoundingClientRect();
-  const c = paper.contentRect(map.svg);
-  // screen position of the point at identity transform (relative to viewport box)
-  const sx = c.x - r.left + px * c.scale;
-  const sy = c.y - r.top + py * c.scale;
-  const tx = r.width / 2 - scale * sx;
-  const ty = r.height * focusY - scale * sy;
-  return gsap.to(mapZoom, { x: tx, y: ty, scale, duration: 1.3, ease: 'power3.inOut' }).then();
+  const vb = map.svg.viewBox.baseVal;
+  const s = Math.min(r.width / vb.width, r.height / vb.height);
+  const w = vb.width * s, h = vb.height * s;
+  return { x: (r.width - w) / 2, y: (r.height - h) / 2, w, h, s, vw: r.width, vh: r.height };
+}
+// Transform that puts map point (px,py) at viewport fraction (fx,fy) with the given zoom.
+function cameraFor([px, py], scale, fx, fy, dy = 0) {
+  const c = baseRect();
+  const sx = c.x + px * c.s, sy = c.y + py * c.s;
+  return { x: c.vw * fx - scale * sx, y: c.vh * fy + dy - scale * sy, scale };
+}
+// Default framing: Stockholm and the three destinations, with the rest of Sweden around them.
+const HOME = { center: [292, 768], scale: 1.5 };
+function zoomTo(id, { scale = 2.6, focusY = 0.12 } = {}) {
+  return gsap.to(mapZoom, { ...cameraFor(map.pointOf(id), scale, 0.5, focusY), duration: 1.3, ease: 'power3.inOut' }).then();
+}
+function zoomHome({ duration = 1.2, immediate = false } = {}) {
+  const t = cameraFor(HOME.center, HOME.scale, 0.5, 0.5, 14);
+  if (immediate) { gsap.set(mapZoom, t); return Promise.resolve(); }
+  return gsap.to(mapZoom, { ...t, duration, ease: 'power3.inOut' }).then();
 }
 function zoomOut() { return gsap.to(mapZoom, { x: 0, y: 0, scale: 1, duration: 1.1, ease: 'power3.inOut' }).then(); }
 
@@ -140,6 +153,7 @@ async function unfoldMap(fromRect) {
   resetBtn.classList.add('on-light');
   gsap.fromTo($('#map-title'), { autoAlpha: 0, y: -20, rotate: -6 }, { autoAlpha: 1, y: 0, rotate: 0, duration: 0.8, ease: 'back.out(2)' });
   gsap.fromTo(map.car, { scale: 0 }, { scale: 1, duration: 0.6, ease: 'back.out(2.5)', transformOrigin: '50% 50%' });
+  await zoomHome({ duration: 1.8 });
   setHint(UI.mapHint, true);
   setStage('map');
 }
@@ -162,7 +176,7 @@ async function backToMap() {
   await sheet.hide();
   const home = map.returnHome();
   gsap.to($('#map-title'), { autoAlpha: 1, y: 0, duration: 0.6, delay: 0.4 });
-  await zoomOut();
+  await zoomHome();
   await home;
   setHint(UI.mapHint, true);
   setStage('map', { locationId: null, date: null });
@@ -171,7 +185,7 @@ async function backToMap() {
 async function chooseLocation(id) {
   map.markChosen(id);
   await sheet.hide();
-  zoomOut();
+  zoomHome();
   setStage('calendar', { locationId: id });
   await calendar.show(locById(id), state.date);
 }
@@ -208,7 +222,7 @@ async function replayMap() {
   sceneMap.hidden = false;
   gsap.set(sceneMap, { opacity: 1, backgroundColor: '' });
   gsap.set(map.svg, { opacity: 1 });
-  gsap.set(mapZoom, { x: 0, y: 0, scale: 1 });
+  zoomHome({ immediate: true });
   map.markChosen(state.locationId);
   map.svg.classList.add('map-is-locked');
   gsap.set(map.car, { scale: 1 });
@@ -224,6 +238,7 @@ async function resume() {
   sceneMap.hidden = false;
   resetBtn.classList.add('on-light');
   gsap.set(sceneMap, { opacity: 1 });
+  zoomHome({ immediate: true });
   const loc = locById(state.locationId);
   if (!loc) { setStage('map', { locationId: null, date: null }); setHint(UI.mapHint, true); return; }
   if (state.stage === 'detail') {
@@ -266,7 +281,11 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !confirm
 let resizeT = 0;
 window.addEventListener('resize', () => {
   clearTimeout(resizeT);
-  resizeT = setTimeout(() => { if (state.stage === 'detail' && state.locationId) zoomTo(state.locationId); }, 150);
+  resizeT = setTimeout(() => {
+    if (busy) return;
+    if (state.stage === 'detail' && state.locationId) zoomTo(state.locationId);
+    else if (state.stage === 'map' || state.stage === 'calendar' || state.stage === 'summary') zoomHome({ immediate: true });
+  }, 150);
 });
 
 resume();
